@@ -1,0 +1,12 @@
+name = "ai-metadata-remover"
+compatibility_date = "2026-12-01"
+
+# Custom domain (zone nexusbenders.bd is on this Cloudflare account)
+routes = [ { pattern = "metadata.nexusbenders.bd", custom_domain = true } ]
+
+# Static site only: images are cleaned in the visitor's browser, so there is no server code.
+# Headers (security, caching) live in public/_headers.
+[assets]
+directory = "./public"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"

@@ -1,0 +1,14 @@
+# AI Metadata Remover
+
+> Free browser tool by Nexus Benders that removes C2PA Content Credentials, IPTC AI tags (digitalSourceType trainedAlgorithmicMedia / compositeWithTrainedAlgorithmicMedia), XMP and EXIF from images. These metadata blocks are what Instagram and Facebook read to show the "AI info" label.
+
+- Formats: JPEG, PNG and WebP are cleaned losslessly (metadata blocks removed, compressed image data copied byte for byte, colour profiles kept). AVIF, HEIC and GIF are redrawn and saved again.
+- Privacy: runs entirely in the browser. Images are never uploaded.
+- Price: free, no sign-up, no limits.
+- Limits: removes metadata only. Invisible pixel watermarks (such as Google SynthID) and platform-side AI classifiers are not affected.
+
+## Links
+
+- [Tool](https://metadata.nexusbenders.bd/)
+- [AI visibility check](https://check.nexusbenders.bd/): see what AI crawlers read on a website
+- [Nexus Benders](https://nexusbenders.bd/): software development agency in Dhaka, Bangladesh

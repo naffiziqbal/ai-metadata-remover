@@ -1,0 +1,15 @@
+{
+  "name": "ai-metadata-remover",
+  "private": true,
+  "type": "module",
+  "description": "Free AI metadata remover: strip C2PA Content Credentials, IPTC AI tags, XMP and EXIF from images, in the browser.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/strip.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  },
+  "license": "MIT"
+}

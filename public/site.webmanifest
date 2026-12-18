@@ -1,0 +1,12 @@
+{
+  "name": "AI Metadata Remover · Nexus Benders",
+  "short_name": "AI Metadata",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0D10",
+  "theme_color": "#0B0D10",
+  "icons": [
+    { "src": "/mark.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

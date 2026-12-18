@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove AI Metadata from Images (C2PA, IPTC) · Nexus Benders</title>
+<meta name="description" content="Free AI metadata remover. Strip C2PA Content Credentials, IPTC AI tags, XMP and EXIF from ChatGPT, Gemini and Firefly images. Lossless, runs in your browser.">
+<link rel="canonical" href="https://metadata.nexusbenders.bd/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0B0D10">
+<meta name="author" content="Nexus Benders">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nexus Benders">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://metadata.nexusbenders.bd/">
+<meta property="og:title" content="AI Metadata Remover: strip C2PA and AI tags from images">
+<meta property="og:description" content="Remove Content Credentials, IPTC AI tags and EXIF from ChatGPT and other AI images. Lossless, free, nothing uploaded.">
+<meta property="og:image" content="https://metadata.nexusbenders.bd/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Metadata Remover by Nexus Benders: drop an image, get it back without C2PA and AI tags">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Metadata Remover: strip C2PA and AI tags from images">
+<meta name="twitter:description" content="Remove Content Credentials and AI tags from ChatGPT and other AI images. Free, lossless, in your browser.">
+<meta name="twitter:image" content="https://metadata.nexusbenders.bd/og.png">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="/strip.js">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nexusbenders.bd/#organization",
+      "name": "Nexus Benders",
+      "url": "https://nexusbenders.bd/",
+      "logo": "https://metadata.nexusbenders.bd/mark.svg",
+      "sameAs": ["https://www.linkedin.com/company/nexusbenders", "https://github.com/naffiziqbal"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://metadata.nexusbenders.bd/#website",
+      "url": "https://metadata.nexusbenders.bd/",
+      "name": "AI Metadata Remover",
+      "publisher": { "@id": "https://nexusbenders.bd/#organization" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://metadata.nexusbenders.bd/#app",
+      "name": "AI Metadata Remover",
+      "url": "https://metadata.nexusbenders.bd/",
+      "description": "Removes C2PA Content Credentials, IPTC AI tags (digitalSourceType trainedAlgorithmicMedia), XMP and EXIF from JPEG, PNG and WebP images. Runs in the browser; images are never uploaded.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern browser",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Removes C2PA / Content Credentials manifests",
+        "Removes IPTC and XMP AI tags",
+        "Removes EXIF and PNG text metadata",
+        "Lossless for JPEG, PNG and WebP",
+        "Batch processing",
+        "No upload: runs in the browser"
+      ],
+      "image": "https://metadata.nexusbenders.bd/og.png",
+      "creator": { "@id": "https://nexusbenders.bd/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://metadata.nexusbenders.bd/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Why does Instagram or Facebook say “AI info” on my image?", "acceptedAnswer": { "@type": "Answer", "text": "Meta reads industry-standard metadata in the uploaded file: a C2PA Content Credentials manifest or an IPTC tag saying the image was made or edited with AI (digitalSourceType trainedAlgorithmicMedia or compositeWithTrainedAlgorithmicMedia). ChatGPT, Adobe Firefly, Google Gemini and other tools write this metadata into the images they produce." } },
+        { "@type": "Question", "name": "What does the AI Metadata Remover remove?", "acceptedAnswer": { "@type": "Answer", "text": "C2PA / JUMBF manifests, XMP, IPTC, EXIF, PNG text chunks and JPEG comments. Colour profiles are kept, so the image looks the same." } },
+        { "@type": "Question", "name": "Does removing metadata reduce image quality?", "acceptedAnswer": { "@type": "Answer", "text": "No, for JPEG, PNG and WebP. The tool removes the metadata blocks and copies the compressed image data byte for byte. Other formats, or the optional Deep clean mode, redraw the image and save it again." } },
+        { "@type": "Question", "name": "Are my images uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. The images are processed by JavaScript inside your browser tab and never leave your device." } },
+        { "@type": "Question", "name": "Will the image definitely not be labelled as AI after this?", "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. The tool removes metadata only. Some generators also embed an invisible watermark in the pixels, such as Google SynthID, and platforms can run their own detection. Platform rules on disclosing realistic AI content still apply." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    /* Nexus Benders brand tokens (same as nexusbenders.bd) */
+    --bg: #0B0D10; --panel: #14171C; --panel-2: #1B1F26; --line: #262B33;
+    --text: #F3F4F6; --muted: #969DA8; --dim: #6B7280;
+    --accent: #C5F467; --accent-ink: #0B0D10;
+    --fail: #FF8A7A; --pass: #7FD8A4;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif; }
+  a { color: var(--accent); }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+  .muted { color: var(--muted); }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 12px; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; border-radius: 8px; z-index: 50; }
+
+  /* Header + Tools dropdown (shared with check.nexusbenders.bd) */
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 500 15px "Space Grotesk", Inter, sans-serif; letter-spacing: -0.01em; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  header.site nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+  header.site nav > a { color: var(--muted); text-decoration: none; }
+  header.site nav > a:hover, .tools summary:hover { color: var(--text); }
+  header.site nav > a.cta-link { color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+  header.site nav > a.cta-link:hover { border-color: var(--accent); color: var(--accent); }
+  .tools { position: relative; }
+  .tools summary { list-style: none; cursor: pointer; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .tools summary::-webkit-details-marker { display: none; }
+  .tools summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+  .tools[open] summary { color: var(--text); }
+  .tools[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
+  .tools ul { position: absolute; right: 0; top: calc(100% + 12px); z-index: 30; width: 300px; list-style: none; margin: 0; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .tools li a { display: block; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--text); }
+  .tools li a:hover, .tools li a[aria-current] { background: var(--panel-2); }
+  .tools li b { display: block; font-weight: 600; font-size: 14px; }
+  .tools li a[aria-current] b { color: var(--accent); }
+  .tools li span { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; }
+  @media (max-width: 640px) { header.site nav .hide-sm { display: none; } .tools ul { right: -64px; width: min(300px, calc(100vw - 32px)); } }
+
+  .hero { padding: 40px 0 8px; }
+  .eyebrow { font: 600 13px "JetBrains Mono", monospace; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+  h1 { font: 700 clamp(34px, 6vw, 56px)/1.05 "Space Grotesk", sans-serif; margin: 12px 0 16px; letter-spacing: -0.02em; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { color: var(--muted); font-size: 18px; max-width: 660px; margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .chips li { font: 500 12px "JetBrains Mono", monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+
+  .tool { margin: 32px 0 8px; }
+  #drop { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 56px 20px; border: 2px dashed var(--line); border-radius: 18px; background: var(--panel); cursor: pointer; transition: border-color .15s, background .15s; }
+  #drop:hover, #drop.over { border-color: var(--accent); background: var(--panel-2); }
+  #drop svg { width: 40px; height: 40px; color: var(--accent); margin-bottom: 8px; }
+  #drop strong { font: 600 20px Inter, sans-serif; }
+  #drop span { color: var(--muted); font-size: 14px; }
+  .options { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+  .options label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; max-width: 560px; }
+  .options input { accent-color: var(--accent); width: 16px; height: 16px; margin-top: 3px; flex: none; }
+  .options b { display: block; }
+  .btn { display: inline-block; text-decoration: none; font: 700 15px Inter, sans-serif; padding: 12px 18px; border-radius: 10px; border: 0; cursor: pointer; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: transparent; }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.small { padding: 8px 14px; font-size: 14px; margin-top: 12px; }
+  .privacy { display: flex; gap: 8px; align-items: center; color: var(--dim); font-size: 13px; margin-top: 12px; }
+
+  #results-wrap { margin: 24px 0 8px; }
+  #results { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .item { display: flex; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .item > img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex: none; background: var(--panel-2); }
+  .item .body { min-width: 0; flex: 1; }
+  .item p { margin: 0; }
+  .item .name { overflow-wrap: anywhere; }
+  .item .size { font: 12px "JetBrains Mono", monospace; color: var(--dim); }
+  .item .status { margin-top: 8px; font-size: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .badge { font: 600 12px "JetBrains Mono", monospace; padding: 2px 9px; border-radius: 999px; }
+  .badge.ok { background: var(--accent); color: var(--accent-ink); }
+  .badge.bad { background: rgba(255,138,122,.18); color: var(--fail); }
+  .found { list-style: none; padding: 0; margin: 10px 0 0; font: 12px/1.7 "JetBrains Mono", monospace; color: var(--dim); }
+  .found li.ai { color: var(--text); }
+  .found li.ai i { color: var(--accent); }
+  .found i { font-style: normal; }
+  .found span { color: var(--dim); overflow-wrap: anywhere; }
+  .err { color: var(--fail); font-size: 14px; margin-top: 8px !important; }
+  @media (max-width: 520px) { .item { flex-direction: column; } }
+
+  section.explain { padding: 32px 0 56px; border-top: 1px solid var(--line); margin-top: 40px; }
+  section.explain h2 { font: 700 clamp(24px, 4vw, 30px)/1.2 "Space Grotesk", sans-serif; margin: 40px 0 12px; letter-spacing: -0.01em; }
+  section.explain h2:first-child { margin-top: 8px; }
+  section.explain p, section.explain li { color: var(--muted); }
+  section.explain strong { color: var(--text); }
+  section.explain code { font: 13px "JetBrains Mono", monospace; color: var(--text); background: var(--panel-2); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+  ol.steps { padding-left: 20px; }
+  ol.steps li { margin: 6px 0; }
+  .table { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 12px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); background: var(--panel); }
+  td { color: var(--muted); }
+  td:first-child { color: var(--text); font-weight: 500; }
+  tr:last-child td { border-bottom: 0; }
+  .note { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--panel); border-radius: 12px; padding: 16px 18px; margin-top: 16px; }
+  .note p { margin: 0; }
+  .faq h3 { font: 600 17px Inter, sans-serif; margin: 24px 0 4px; color: var(--text); }
+  .faq p { margin: 0; }
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  @media (max-width: 640px) { .more { grid-template-columns: 1fr; } }
+  .more a { display: block; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; color: var(--text); }
+  .more a:hover { border-color: var(--accent); }
+  .more b { display: block; font: 600 17px "Space Grotesk", sans-serif; }
+  .more span { color: var(--muted); font-size: 14px; }
+  .cta { margin-top: 40px; border-radius: 16px; padding: 24px; background: var(--panel); border: 1px solid rgba(197,244,103,.4); }
+  .cta h2 { margin-top: 0 !important; }
+  .cta p { margin: 0 0 16px; }
+  footer { color: var(--dim); font-size: 13px; padding: 24px 0 40px; border-top: 1px solid var(--line); display: flex; gap: 8px 16px; flex-wrap: wrap; justify-content: space-between; }
+  footer a { color: var(--muted); }
+  footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="https://nexusbenders.bd/"><img src="/mark.svg" alt="" width="28" height="28">Nexus Benders</a>
+    <nav aria-label="Primary">
+      <details class="tools">
+        <summary>Tools</summary>
+        <ul>
+          <li><a href="https://check.nexusbenders.bd/"><b>AI visibility check</b><span>See what ChatGPT and AI crawlers read on your site</span></a></li>
+          <li><a href="https://metadata.nexusbenders.bd/" aria-current="page"><b>AI metadata remover</b><span>Strip C2PA and AI tags from images</span></a></li>
+        </ul>
+      </details>
+      <a class="hide-sm" href="https://nexusbenders.bd/services">Services</a>
+      <a class="hide-sm" href="https://nexusbenders.bd/work">Work</a>
+      <a class="cta-link" href="https://nexusbenders.bd/contact">Start a project</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Free tool · ChatGPT · Gemini · Firefly</p>
+      <h1>Remove AI metadata <em>from your images</em></h1>
+      <p class="lede">Images made or edited with ChatGPT and other AI tools carry C2PA Content Credentials and IPTC tags. Instagram and Facebook read them and add an “AI info” label. Drop your images here to strip that metadata, without changing a pixel.</p>
+      <ul class="chips" aria-label="What gets removed">
+        <li>C2PA</li><li>Content Credentials</li><li>IPTC AI tags</li><li>XMP</li><li>EXIF</li>
+      </ul>
+    </div>
+
+    <div class="tool" id="tool">
+      <div id="drop" role="button" tabindex="0" aria-describedby="drop-hint">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <strong>Drop images here, or click to choose</strong>
+        <span id="drop-hint">PNG, JPEG, WebP, AVIF, HEIC · many at once · or paste with ⌘V / Ctrl+V</span>
+      </div>
+      <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/heic,image/heif,image/gif,.heic,.heif" multiple hidden>
+
+      <div class="options">
+        <label>
+          <input id="deep" type="checkbox">
+          <span><b>Deep clean</b><span class="muted">Redraw every image from its pixels instead of the lossless strip. Files are saved again, so they can change size slightly.</span></span>
+        </label>
+        <button id="all" class="btn primary" type="button" hidden>Download all</button>
+      </div>
+      <p class="privacy"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your images never leave this browser tab. Nothing is uploaded.</p>
+
+      <div id="results-wrap" hidden aria-live="polite">
+        <ul id="results"></ul>
+      </div>
+      <noscript><p class="err">This tool needs JavaScript, because it cleans your images inside the browser.</p></noscript>
+    </div>
+
+    <section class="explain" id="how">
+      <h2>How to remove the “AI info” metadata</h2>
+      <ol class="steps">
+        <li><strong>Drop your images</strong> into the box above, or click it to choose files. You can add many at once.</li>
+        <li><strong>Read the report.</strong> Each image lists what was found, and AI labels such as C2PA or <code>trainedAlgorithmicMedia</code> are marked ✕.</li>
+        <li><strong>Download the clean copy</strong> once it shows <em>Clean</em>. The tool scans the new file again to confirm that no AI markers are left.</li>
+      </ol>
+
+      <h2>Why Instagram and Facebook label your image as AI</h2>
+      <p>Meta doesn’t look at the picture to decide. When you upload, it reads <strong>metadata</strong> stored inside the file, following two industry standards:</p>
+      <ul>
+        <li><strong>C2PA Content Credentials</strong>: a signed manifest that records which tool made or edited the image. ChatGPT, Adobe Firefly and others embed it.</li>
+        <li><strong>IPTC digital source type</strong>: an XMP tag set to <code>trainedAlgorithmicMedia</code> (made by AI) or <code>compositeWithTrainedAlgorithmicMedia</code> (edited with AI).</li>
+      </ul>
+      <p>So even a real photo that you only touched up with an AI tool can get the label. Removing these blocks is what this tool does.</p>
+
+      <h2>What gets removed, and what stays</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th>Metadata</th><th>Where it lives</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>C2PA / Content Credentials</td><td>JPEG APP11 (JUMBF), PNG <code>caBX</code>, WebP <code>C2PA</code></td><td>Removed</td></tr>
+            <tr><td>XMP and IPTC AI tags</td><td>JPEG APP1 / APP13, PNG <code>iTXt</code>, WebP <code>XMP</code></td><td>Removed</td></tr>
+            <tr><td>EXIF (camera, software, dates, GPS)</td><td>JPEG APP1, PNG <code>eXIf</code>, WebP <code>EXIF</code></td><td>Removed</td></tr>
+            <tr><td>Text chunks and comments</td><td>PNG <code>tEXt</code> / <code>zTXt</code>, JPEG COM</td><td>Removed</td></tr>
+            <tr><td>Colour profile (ICC, sRGB, gamma)</td><td>JPEG APP2, PNG <code>iCCP</code> / <code>sRGB</code></td><td>Kept, so colours look the same</td></tr>
+            <tr><td>The pixels</td><td>Compressed image data</td><td>Copied byte for byte (JPEG, PNG, WebP)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What this can’t remove</h2>
+      <div class="note">
+        <p>This tool removes <strong>metadata</strong>. Some generators also hide an <strong>invisible watermark inside the pixels</strong> (for example Google’s SynthID), and platforms can run their own AI detection on the image itself. No metadata tool can remove those. Platform rules on disclosing realistic AI-generated content still apply to you.</p>
+      </div>
+
+      <div class="faq">
+        <h2>Questions</h2>
+        <h3>Does it reduce image quality?</h3>
+        <p>No, for JPEG, PNG and WebP. The metadata blocks are cut out and the compressed image data is copied as it is. AVIF, HEIC, GIF, rotated phone photos and Deep clean mode redraw the image and save it again at high quality.</p>
+        <h3>Are my images uploaded?</h3>
+        <p>No. Everything runs in JavaScript inside your browser tab. There is no server step, and the page works offline once loaded.</p>
+        <h3>Does it work with ChatGPT images?</h3>
+        <p>Yes. ChatGPT images contain a C2PA manifest, which the tool removes. It also handles images from Adobe Firefly, Google Gemini, Microsoft Designer, Midjourney and photo editors that add AI tags.</p>
+        <h3>Is it free?</h3>
+        <p>Yes, with no sign-up, no watermark and no limit on the number of images.</p>
+        <h3>Who made this?</h3>
+        <p><a href="https://nexusbenders.bd/about">Nexus Benders</a>, a software development agency in Dhaka, Bangladesh. We build web apps, SaaS products and fix apps made with AI builders.</p>
+      </div>
+
+      <h2>More free tools</h2>
+      <div class="more">
+        <a href="https://check.nexusbenders.bd/"><b>AI visibility check</b><span>Paste your URL and see what ChatGPT, Perplexity and link-preview bots actually read on your site.</span></a>
+        <a href="https://nexusbenders.bd/services/vibe-coded-app-rescue"><b>Fix my vibe-coded app</b><span>Turn a Lovable, Bolt or v0 app into fast, production-ready software.</span></a>
+      </div>
+
+      <div class="cta">
+        <h2>Need a tool like this built?</h2>
+        <p class="muted">We design and build web apps, internal tools and SaaS products, fast. Tell us what you need.</p>
+        <a class="btn primary" href="https://nexusbenders.bd/contact">Start a project</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 <a href="https://nexusbenders.bd/">Nexus Benders</a> · Dhaka, Bangladesh</span>
+    <nav aria-label="Footer">
+      <a href="https://check.nexusbenders.bd/">AI visibility check</a>
+      <a href="https://nexusbenders.bd/services">Services</a>
+      <a href="https://nexusbenders.bd/privacy">Privacy</a>
+      <a href="https://nexusbenders.bd/contact">Contact</a>
+    </nav>
+  </footer>
+</div>
+<script type="module" src="/app.js"></script>
+<script src="/nav.js" defer></script>
+</body>
+</html>
