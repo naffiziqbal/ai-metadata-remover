@@ -155,9 +155,18 @@
   .btn.small { padding: 8px 14px; font-size: 14px; margin-top: 12px; }
   .privacy { display: flex; gap: 8px; align-items: center; color: var(--dim); font-size: 13px; margin-top: 12px; }
 
-  #results-wrap { margin: 24px 0 8px; }
+  #drop.compact { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; padding: 22px 20px; }
+  #drop.compact svg { width: 24px; height: 24px; margin: 0; }
+  #drop.compact strong { font-size: 16px; }
+  #drop.compact span { flex-basis: 100%; font-size: 13px; }
+  #results-wrap { margin: 0 0 16px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .bar-actions { display: flex; gap: 8px; }
+  .bar .btn.small { margin-top: 0; }
   #results { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .item { display: flex; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .item { position: relative; display: flex; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 52px 16px 16px; }
+  .remove { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .remove:hover { color: var(--fail); border-color: var(--fail); }
   .item > img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex: none; background: var(--panel-2); }
   .item .body { min-width: 0; flex: 1; }
   .item p { margin: 0; }
@@ -238,6 +247,17 @@
     </div>
 
     <div class="tool" id="tool">
+      <div id="results-wrap" hidden aria-live="polite">
+        <div class="bar">
+          <span id="count" class="muted"></span>
+          <div class="bar-actions">
+            <button id="clear" class="btn ghost small" type="button">Clear all</button>
+            <button id="all" class="btn primary small" type="button" hidden>Download all</button>
+          </div>
+        </div>
+        <ul id="results"></ul>
+      </div>
+
       <div id="drop" role="button" tabindex="0" aria-describedby="drop-hint">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         <strong>Drop images here, or click to choose</strong>
@@ -250,13 +270,8 @@
           <input id="deep" type="checkbox">
           <span><b>Deep clean</b><span class="muted">Redraw every image from its pixels instead of the lossless strip. Files are saved again, so they can change size slightly.</span></span>
         </label>
-        <button id="all" class="btn primary" type="button" hidden>Download all</button>
       </div>
       <p class="privacy"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your images never leave this browser tab. Nothing is uploaded.</p>
-
-      <div id="results-wrap" hidden aria-live="polite">
-        <ul id="results"></ul>
-      </div>
       <noscript><p class="err">This tool needs JavaScript, because it cleans your images inside the browser.</p></noscript>
     </div>
 
